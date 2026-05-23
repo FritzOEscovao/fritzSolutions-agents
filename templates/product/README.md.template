@@ -1,0 +1,42 @@
+# {{PRODUCT_NAME}}
+
+{{PRODUCT_DESCRIPTION}}
+
+## Stack
+
+- Frontend: React 19 + Vite + TypeScript
+- Backend: {{BACKEND_STACK}}
+- Styling: Tailwind v4 + shadcn/ui + fritz-ui-lib
+- Validation: Zod (shared contracts)
+- Testing: Vitest
+- Linting: Biome
+
+## Setup
+
+```bash
+pnpm install
+pnpm dev
+```
+
+API: http://localhost:{{PORT_API}}
+Web: http://localhost:{{PORT_WEB}}
+
+## Structure
+
+```
+apps/
+  api/        Backend (Fastify 5)
+  web/        Frontend (React 19)
+packages/
+  shared/     Zod schemas and types
+docs/         Product documentation
+```
+
+## Agents
+
+Este produto utiliza o pacote `agentesFritzSolutions` para orquestracao de agentes AI.
+Consulte `agentesFritzSolutions/README.md` para detalhes.
+
+## License
+
+Proprietario — Fritz Solutions.

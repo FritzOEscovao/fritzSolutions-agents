@@ -1,0 +1,78 @@
+# policy-rules.yaml
+# Regras de governanca que todos os agentes devem seguir.
+
+version: "1.0.0"
+last_updated: "2026-05-23"
+
+foundation:
+  immutable_elements:
+    - shell-sidebar
+    - app-loader
+    - tile-navigation
+    - fritz-logo
+    - layout-structure
+
+  customizable_per_product:
+    - product-name
+    - product-description
+    - domain-modules
+    - domain-entities
+    - domain-routes
+    - domain-services
+    - domain-dashboards
+    - secondary-accent-color
+    - module-icons
+
+stack:
+  required:
+    frontend: "React 19 + Vite + TypeScript"
+    styling: "Tailwind v4 + shadcn/ui"
+    validation: "Zod (shared package)"
+    linting: "Biome"
+    testing: "Vitest"
+    monorepo: "pnpm 10.x workspaces"
+    language: "TypeScript 5.8+ strict"
+
+  backend_options:
+    relational_heavy: "Fastify 5 + Drizzle + PostgreSQL 16"
+    local_first: "Fastify 5 + better-sqlite3"
+    no_backend: "File System Access API (web-only)"
+
+  packaging_options:
+    web_only: "Vite build"
+    desktop_local: "Tauri"
+    desktop_full: "Electron"
+
+code_conventions:
+  ui_language: "pt-BR"
+  code_language: "en"
+  commit_language: "en"
+  doc_language: "pt-BR (runbooks), en (code docs)"
+  indent: 2
+  quotes: "single"
+  semicolons: false
+  imports: "organized by biome"
+
+separation_of_concerns:
+  routes: "HTTP contract only — validate input, call service, return response"
+  services: "Business logic — orchestrate repositories, apply rules"
+  repositories: "Data access only — queries, mutations, transactions"
+  schemas: "Shared Zod contracts in packages/shared"
+  components: "UI-only — no direct API calls, use hooks"
+  hooks: "Data fetching and state — connect components to services"
+
+forbidden_in_foundation:
+  - etl-scripts
+  - crawlers
+  - product-specific-integrations
+  - ad-hoc-operational-scripts
+  - sector-specific-business-rules
+  - single-use-database-tables
+
+agent_conduct:
+  - "Never modify foundation to satisfy one product need"
+  - "Always read CLAUDE.md and AGENTS.md before starting work"
+  - "Always validate against replication checklist before closing"
+  - "Always produce handoff markdown after completing work"
+  - "Never skip the orchestrator when starting a new task"
+  - "Always generate ERD in Mermaid format for new schemas"

@@ -1,0 +1,24 @@
+# {{PRODUCT_NAME}}
+
+## Stack summary
+- {{STACK_DESCRIPTION}}
+
+## Architecture overview
+- Produto derivado da fundacao Fritz via agentesFritzSolutions.
+- Herda workflow e roles compartilhados do pacote de agentes.
+- Conteudo local e permitido apenas para runbooks e operacoes especificas do produto.
+- Conhecimento de dominio vive em `docs/` e runbooks locais.
+
+## Critical NEVER/ALWAYS rules
+- ALWAYS herdar contexto do portfolio antes de iniciar trabalho neste produto.
+- ALWAYS usar fritz-product-context-start antes de implementation routing.
+- ALWAYS preservar shell e loader Fritz.
+- ALWAYS usar fritz-ui-lib para componentes padrao.
+- NEVER ignorar instrucoes do pacote de agentes.
+- NEVER duplicar roles compartilhados em configuracao local.
+
+## Reference table
+- Agent package: agentesFritzSolutions/
+- Product startup: docs/STARTUP_ORDER.md
+- Engineering workflow: agentesFritzSolutions/docs/ENGINEERING_WORKFLOW.md
+- Design system: agentesFritzSolutions/docs/DESIGN_SYSTEM.md

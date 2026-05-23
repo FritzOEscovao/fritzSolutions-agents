@@ -1,0 +1,126 @@
+# agent-registry.yaml
+# Registro canonico de todos os agentes Fritz Solutions.
+# Cada agente tem um skill correspondente em .claude/skills/.
+
+version: "1.0.0"
+last_updated: "2026-05-23"
+
+agents:
+  fritz-orchestrator:
+    layer: 0
+    role: orchestration
+    skill: ".claude/skills/fritz-orchestrator.md"
+    description: "Ponto de entrada. Roteia demandas para agentes especializados."
+    inputs: ["demanda do usuario", "produto-alvo"]
+    outputs: ["brief preenchido", "roteamento para agente"]
+    depends_on: []
+
+  fritz-product-planner:
+    layer: 1
+    role: planning
+    skill: ".claude/skills/fritz-product-planner.md"
+    description: "Traduz ideia de negocio em especificacao tecnica Fritz-compativel."
+    inputs: ["briefing de negocio", "dominio", "personas"]
+    outputs: ["especificacao", "ERD Mermaid", "mapa de modulos"]
+    depends_on: ["fritz-orchestrator"]
+
+  fritz-architect:
+    layer: 1
+    role: architecture
+    skill: ".claude/skills/fritz-architect.md"
+    description: "Avalia decisoes de stack, trade-offs e patterns."
+    inputs: ["especificacao do planner", "produto existente"]
+    outputs: ["ADR", "validacao de stack", "recomendacoes"]
+    depends_on: ["fritz-orchestrator"]
+
+  fritz-scaffolder:
+    layer: 2
+    role: generation
+    skill: ".claude/skills/fritz-scaffolder.md"
+    description: "Gera apps derivados a partir do template fundacional."
+    inputs: ["especificacao", "ERD", "ADR"]
+    outputs: ["pasta de produto funcional"]
+    depends_on: ["fritz-product-planner", "fritz-architect"]
+
+  fritz-frontend-builder:
+    layer: 2
+    role: implementation
+    skill: ".claude/skills/fritz-frontend-builder.md"
+    description: "Implementa UI React seguindo design system Fritz."
+    inputs: ["especificacao de telas", "contratos Zod"]
+    outputs: ["componentes React", "paginas", "integracao API"]
+    depends_on: ["fritz-scaffolder"]
+
+  fritz-backend-builder:
+    layer: 2
+    role: implementation
+    skill: ".claude/skills/fritz-backend-builder.md"
+    description: "Implementa API Fastify, services e repositories."
+    inputs: ["ERD", "especificacao de dominio"]
+    outputs: ["routes", "services", "repositories", "migrations"]
+    depends_on: ["fritz-scaffolder"]
+
+  fritz-reviewer:
+    layer: 3
+    role: quality
+    skill: ".claude/skills/fritz-reviewer.md"
+    description: "Audita codigo, arquitetura e aderencia a fundacao."
+    inputs: ["entrega de builder", "produto completo"]
+    outputs: ["findings report", "aprovacao ou bloqueio"]
+    depends_on: ["fritz-frontend-builder", "fritz-backend-builder"]
+
+  fritz-db-analyst:
+    layer: 3
+    role: quality
+    skill: ".claude/skills/fritz-db-analyst.md"
+    description: "Analisa schemas, normalizacao, indices e performance."
+    inputs: ["schema Drizzle", "queries existentes"]
+    outputs: ["relatorio de normalizacao", "ERD atualizado", "sugestoes"]
+    depends_on: ["fritz-backend-builder"]
+
+  fritz-release-ops:
+    layer: 4
+    role: operations
+    skill: ".claude/skills/fritz-release-ops.md"
+    description: "Build, packaging e distribuicao de produtos."
+    inputs: ["produto validado", "config de release"]
+    outputs: ["instalador", "pipeline CI/CD", "Docker Compose"]
+    depends_on: ["fritz-reviewer"]
+
+  fritz-ui-guardian:
+    layer: 3
+    role: quality-ui
+    skill: ".claude/skills/fritz-ui-guardian.md"
+    description: "Guardiao de shell, toolbar, sidebar, login e chrome visual Fritz."
+    inputs: ["produto completo", "componentes de shell"]
+    outputs: ["shell audit report", "lista de divergencias"]
+    depends_on: ["fritz-frontend-builder"]
+
+  fritz-theme-enforcer:
+    layer: 3
+    role: quality-ui
+    skill: ".claude/skills/fritz-theme-enforcer.md"
+    description: "Enforcement de tokens, cores, tipografia e dark mode."
+    inputs: ["arquivos CSS/TSX do produto"]
+    outputs: ["theme audit report", "lista de tokens violados"]
+    depends_on: ["fritz-frontend-builder"]
+
+  fritz-component-librarian:
+    layer: 2
+    role: library
+    skill: ".claude/skills/fritz-component-librarian.md"
+    description: "Mantenedor da fritz-ui-lib. Catalogo e evolucao de componentes obrigatorios."
+    inputs: ["necessidade de componente", "componente custom recorrente"]
+    outputs: ["componente na fritz-ui-lib", "auditoria de uso"]
+    depends_on: ["fritz-architect"]
+
+utilities:
+  fritz-product-context-start:
+    type: skill
+    skill: ".claude/skills/fritz-product-context-start.md"
+    description: "Carrega contexto do produto antes de qualquer operacao."
+
+  fritz-skill-router:
+    type: skill
+    skill: ".claude/skills/fritz-skill-router.md"
+    description: "Roteia para o skill correto baseado no tipo de demanda."

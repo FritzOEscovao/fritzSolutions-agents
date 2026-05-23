@@ -1,0 +1,92 @@
+# product-map.yaml
+# Registro canonico de todos os produtos Fritz Solutions.
+# Atualizar este arquivo sempre que um produto for criado, pausado ou descontinuado.
+
+version: "1.0.0"
+last_updated: "2026-05-23"
+
+products:
+  FritzFinance:
+    status: active
+    type: product
+    domain: financas-pessoais
+    database: postgresql-16
+    packaging: electron
+    port_api: 3100
+    port_web: 5173
+    repo: FritzFinance
+    description: "App desktop self-hosted de financas pessoais"
+
+  IACORLUX:
+    status: active
+    type: tenant-variant
+    domain: financas-empresariais
+    database: postgresql-16
+    packaging: electron
+    baseline: FritzFinance
+    port_api: 3100
+    port_web: 5173
+    repo: IACORLUX
+    description: "Variante tenant do FritzFinance para operacao IACORLUX"
+
+  FritzLeilao:
+    status: active
+    type: product
+    domain: analise-leiloes
+    database: sqlite
+    packaging: tauri
+    port_api: 3102
+    port_web: 5175
+    repo: FritzLeilao
+    description: "ETL e analise de dados de leiloes"
+
+  FritzLibrary:
+    status: active
+    type: product
+    domain: gestao-acervo
+    database: postgresql-16
+    packaging: web-only
+    port_api: 3103
+    port_web: 5176
+    repo: FritzLibrary
+    description: "Gestao de acervo com modelo WMS hierarquico"
+
+  FritzTablePainter:
+    status: active
+    type: devtool
+    domain: diagramas-erd
+    database: filesystem
+    packaging: tauri
+    port_api: null
+    port_web: 5177
+    repo: FritzTablePainter
+    description: "Editor visual de diagramas ER com Mermaid"
+
+  EducaFritz:
+    status: paused
+    type: product
+    domain: e-learning
+    database: sqlite
+    packaging: web-only
+    port_api: 3101
+    port_web: 5186
+    repo: EducaFritz
+    description: "Plataforma e-learning local-first"
+
+  DiogoSeguros:
+    status: paused
+    type: product
+    domain: seguros
+    database: postgresql-16
+    packaging: web-only
+    port_api: 3104
+    port_web: 5178
+    repo: DiogoSeguros
+    description: "Gestao de contratos de seguros"
+
+# Produtos descontinuados ou consolidados
+deprecated:
+  FritzFinance-IACORLUX:
+    reason: "Consolidado em IACORLUX como tenant-variant standalone"
+    merged_into: IACORLUX
+    date: "2026-05-23"
